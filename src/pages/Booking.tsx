@@ -196,7 +196,7 @@ export const Booking = () => {
             {/* Row 4: Budget & Location */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="flex flex-col gap-2">
-                <label className="text-[9px] tracking-widest uppercase text-muted-foreground font-semibold">Allocated Budget ($)</label>
+                <label className="text-[9px] tracking-widest uppercase text-muted-foreground font-semibold">Allocated Budget (₹)</label>
                 <input
                   type="number"
                   placeholder="e.g., 1200"

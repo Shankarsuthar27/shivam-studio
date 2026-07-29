@@ -49,42 +49,45 @@ export const Navbar = () => {
             }
           `}
         >
-          {/* Logo */}
-          <Link
-            to="/"
-            className="flex items-center gap-2.5 text-white shrink-0 group"
-          >
-            <div className="relative">
-              <Camera className="w-[18px] h-[18px] text-[#E10600] stroke-[1.5] transition-transform duration-300 group-hover:scale-110" />
-              <motion.div
-                className="absolute inset-0 rounded-full bg-[#E10600]"
-                animate={{ scale: [1, 1.8, 1], opacity: [0.3, 0, 0.3] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              />
-            </div>
-            <span className="font-serif font-light text-sm tracking-[0.2em] uppercase text-white">
-              SHIVAM STUDIO
-            </span>
-          </Link>
+          {/* Left Side: Logo & Desktop Links Group */}
+          <div className="flex items-center gap-6 lg:gap-12 xl:gap-16">
+            {/* Logo */}
+            <Link
+              to="/"
+              className="flex items-center gap-2.5 text-white shrink-0 group"
+            >
+              <div className="relative">
+                <Camera className="w-[18px] h-[18px] text-[#E10600] stroke-[1.5] transition-transform duration-300 group-hover:scale-110" />
+                <motion.div
+                  className="absolute inset-0 rounded-full bg-[#E10600]"
+                  animate={{ scale: [1, 1.8, 1], opacity: [0.3, 0, 0.3] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </div>
+              <span className="font-serif font-light text-sm tracking-[0.2em] uppercase text-white">
+                SHIVAM STUDIO
+              </span>
+            </Link>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden lg:flex items-center gap-7">
-            {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
-              return (
-                <Link
-                  key={link.label}
-                  to={link.path}
-                  className="relative group text-[11px] tracking-[0.15em] uppercase font-sans font-medium transition-colors duration-300"
-                >
-                  <span className={isActive ? "text-[#E10600]" : "text-[#A5A5A5] group-hover:text-white"}>
-                    {link.label}
-                  </span>
-                  {/* Underline animation */}
-                  <span className={`absolute -bottom-1 left-0 h-[1px] bg-[#E10600] transition-all duration-350 ease-out ${isActive ? "w-full" : "w-0 group-hover:w-full"}`} />
-                </Link>
-              );
-            })}
+            {/* Desktop Nav Links */}
+            <div className="hidden lg:flex items-center gap-7">
+              {navLinks.map((link) => {
+                const isActive = location.pathname === link.path;
+                return (
+                  <Link
+                    key={link.label}
+                    to={link.path}
+                    className="relative group text-[11px] tracking-[0.15em] uppercase font-sans font-medium transition-colors duration-300"
+                  >
+                    <span className={isActive ? "text-[#E10600]" : "text-[#A5A5A5] group-hover:text-white"}>
+                      {link.label}
+                    </span>
+                    {/* Underline animation */}
+                    <span className={`absolute -bottom-1 left-0 h-[1px] bg-[#E10600] transition-all duration-350 ease-out ${isActive ? "w-full" : "w-0 group-hover:w-full"}`} />
+                  </Link>
+                );
+              })}
+            </div>
           </div>
 
           {/* Desktop Right Actions */}

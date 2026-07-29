@@ -61,7 +61,7 @@ export default function StickyScroll() {
             <h2 className="text-5xl md:text-7xl font-serif font-light text-foreground tracking-tight leading-[120%]">
               A Gallery of<br />
               <span className="italic text-primary">Captured Moments</span><br />
-              <span className="text-3xl md:text-4xl text-muted-foreground font-light">Scroll down 👇</span>
+              
             </h2>
           </div>
         </section>

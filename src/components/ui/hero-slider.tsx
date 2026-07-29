@@ -1,9 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-/* ─── Slide Data ────────────────────────────────────────────── */
+/* ─── Slide data ─────────────────────────────────────────────── */
 const slides = [
   {
     id: 0,
@@ -31,71 +37,62 @@ const slides = [
   },
 ];
 
-const SLIDE_DURATION = 7000;
+const SLIDE_DURATION = 7; // seconds
+const TRANSITION_MS = 900; // lock duration while crossfading
+
+/* ─── Preload all images upfront ────────────────────────────── */
+function useImagePreload(srcs: string[]) {
+  useEffect(() => {
+    srcs.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+}
 
 /* ─── Component ─────────────────────────────────────────────── */
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
-  const [progress, setProgress] = useState(0);
-  const [direction, setDirection] = useState<1 | -1>(1);
-  const intervalRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const progressRAF = useRef<number>(0);
-  const progressStart = useRef<number>(0);
+  const [transitioning, setTransitioning] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  /* Mouse parallax */
+  /* Preload all slide images immediately on mount */
+  useImagePreload(slides.map((s) => s.image));
+
+  /* Mouse parallax – very light spring */
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
-  const springX = useSpring(rawX, { stiffness: 40, damping: 18 });
-  const springY = useSpring(rawY, { stiffness: 40, damping: 18 });
-  const imgX = useTransform(springX, [-1, 1], [-20, 20]);
-  const imgY = useTransform(springY, [-1, 1], [-12, 12]);
+  const springX = useSpring(rawX, { stiffness: 28, damping: 24 });
+  const springY = useSpring(rawY, { stiffness: 28, damping: 24 });
+  const imgX = useTransform(springX, [-1, 1], [-14, 14]);
+  const imgY = useTransform(springY, [-1, 1], [-8, 8]);
 
-  /* Progress animation */
-  const animateProgress = useCallback(() => {
-    const tick = (now: number) => {
-      if (!progressStart.current) progressStart.current = now;
-      const elapsed = now - progressStart.current;
-      const pct = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
-      setProgress(pct);
-      if (pct < 100) progressRAF.current = requestAnimationFrame(tick);
-    };
-    progressStart.current = 0;
-    if (progressRAF.current) cancelAnimationFrame(progressRAF.current);
-    progressRAF.current = requestAnimationFrame(tick);
-  }, []);
+  /* Transition guard – prevents stacking animations */
+  const changeTo = useCallback((idx: number) => {
+    if (transitioning) return;
+    setTransitioning(true);
+    setCurrent(idx);
+    setTimeout(() => setTransitioning(false), TRANSITION_MS);
+  }, [transitioning]);
+
+  const prev = () => changeTo((current - 1 + slides.length) % slides.length);
+  const next = () => changeTo((current + 1) % slides.length);
+  const goTo = (idx: number) => changeTo(idx);
 
   /* Auto-advance */
-  const startTimer = useCallback(() => {
-    if (intervalRef.current) clearTimeout(intervalRef.current);
-    animateProgress();
-    intervalRef.current = setTimeout(() => {
-      setDirection(1);
-      setCurrent((p) => (p + 1) % slides.length);
-    }, SLIDE_DURATION);
-  }, [animateProgress]);
+  const resetTimer = useCallback(() => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(
+      () => setCurrent((p) => (p + 1) % slides.length),
+      SLIDE_DURATION * 1000
+    );
+  }, []);
 
   useEffect(() => {
-    startTimer();
-    return () => {
-      if (intervalRef.current) clearTimeout(intervalRef.current);
-      if (progressRAF.current) cancelAnimationFrame(progressRAF.current);
-    };
-  }, [current, startTimer]);
-
-  /* Controls */
-  const goTo = (idx: number) => {
-    setDirection(idx > current ? 1 : -1);
-    setCurrent(idx);
-  };
-  const prev = () => {
-    setDirection(-1);
-    setCurrent((p) => (p - 1 + slides.length) % slides.length);
-  };
-  const next = () => {
-    setDirection(1);
-    setCurrent((p) => (p + 1) % slides.length);
-  };
+    resetTimer();
+    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
+  }, [current, resetTimer]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!containerRef.current) return;
@@ -106,23 +103,6 @@ export default function HeroSlider() {
 
   const slide = slides[current];
 
-  /* Slide variants */
-  const imgVariants = {
-    enter: (d: number) => ({ opacity: 0, scale: 1.06, x: d * 60 }),
-    center: { opacity: 1, scale: 1, x: 0 },
-    exit: (d: number) => ({ opacity: 0, scale: 0.98, x: d * -40 }),
-  };
-
-  const textLineVariant = {
-    hidden: { y: '105%', opacity: 0 },
-    visible: (i: number) => ({
-      y: 0,
-      opacity: 1,
-      transition: { duration: 0.85, delay: i * 0.10, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
-    }),
-    exit: { y: '-60%', opacity: 0, transition: { duration: 0.4, ease: 'easeIn' as const } },
-  };
-
   return (
     <section
       ref={containerRef}
@@ -130,32 +110,54 @@ export default function HeroSlider() {
       className="relative w-full h-screen min-h-[600px] overflow-hidden bg-[#111111] select-none"
       aria-label="Hero slider"
     >
-      {/* ── Background images with Ken Burns ──────────────────── */}
-      <AnimatePresence initial={false} custom={direction} mode="sync">
+
+      {/* ── Background: crossfade + Ken Burns ────────────────── */}
+      {/*
+          PERF: Ken Burns is now a pure CSS keyframe animation applied via
+          className. This removes a second Framer Motion animation layer from
+          every image, cutting GPU workload in half during transitions.
+          
+          The outer motion.div handles the opacity crossfade only.
+          No transform + opacity combo on the same element.
+      */}
+      <style>{`
+        @keyframes kenburns {
+          from { transform: scale(1.02); }
+          to   { transform: scale(1.10); }
+        }
+        @keyframes glow-float {
+          0%, 100% { transform: translateY(-14px); opacity: 0.45; }
+          50%       { transform: translateY(14px);  opacity: 0.85; }
+        }
+        @keyframes flare-pulse {
+          0%, 100% { opacity: 0; transform: scale(0.8); }
+          50%       { opacity: 0.4; transform: scale(1.5); }
+        }
+        .kb-img {
+          animation: kenburns ${SLIDE_DURATION + 2}s linear forwards;
+          will-change: transform;
+        }
+      `}</style>
+
+      <AnimatePresence initial={false}>
         <motion.div
           key={`bg-${current}`}
-          custom={direction}
-          variants={imgVariants}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={{ duration: 1.1, ease: [0.32, 0, 0.67, 0] }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.85, ease: 'easeInOut' }}
           className="absolute inset-0"
-          style={{ x: imgX, y: imgY, willChange: 'transform' }}
+          style={{ x: imgX, y: imgY }}
         >
-          <motion.img
+          <img
             src={slide.image}
             alt=""
-            loading="eager"
-            className="w-full h-full object-cover"
-            initial={{ scale: 1.0 }}
-            animate={{ scale: 1.09 }}
-            transition={{ duration: SLIDE_DURATION / 1000 + 1.5, ease: 'linear' }}
+            className="kb-img w-full h-full object-cover"
           />
         </motion.div>
       </AnimatePresence>
 
-      {/* ── Gradient overlay ─────────────────────────────────── */}
+      {/* ── Gradient overlay ──────────────────────────────────── */}
       <div
         className="absolute inset-0 z-10 pointer-events-none"
         style={{
@@ -163,136 +165,119 @@ export default function HeroSlider() {
             'linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.28) 65%,rgba(0,0,0,.10) 100%)',
         }}
       />
-      {/* top vignette for navbar */}
-      <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/55 to-transparent z-10 pointer-events-none" />
-      {/* bottom vignette for controls */}
-      <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/60 to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/50 to-transparent z-10 pointer-events-none" />
+      <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/55 to-transparent z-10 pointer-events-none" />
 
-      {/* ── Ambient floating glows ────────────────────────────── */}
+      {/* ── Ambient glows – CSS-only, zero JS cost ────────────── */}
+      {/*
+          PERF: Replaced motion.div (Framer Motion JS animations) with pure
+          CSS keyframe divs. `filter: blur(60px)` on a JS-animated element
+          forces re-compositing every frame. Static CSS animations are batched
+          by the browser compositor without touching the main thread.
+      */}
       <div className="absolute inset-0 z-[11] pointer-events-none overflow-hidden">
-        {[
-          { w: 420, l: '5%',  t: '20%', op: 0.06, d: 7 },
-          { w: 260, l: '18%', t: '60%', op: 0.04, d: 9 },
-          { w: 340, l: '35%', t: '35%', op: 0.03, d: 11 },
-          { w: 200, l: '55%', t: '70%', op: 0.025, d: 8 },
-        ].map((p, i) => (
-          <motion.div
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              width: p.w,
-              height: p.w,
-              left: p.l,
-              top: p.t,
-              background: `radial-gradient(circle, rgba(225,6,0,${p.op}) 0%, transparent 70%)`,
-              filter: 'blur(60px)',
-            }}
-            animate={{ y: [-18, 18, -18], opacity: [0.5, 1, 0.5] }}
-            transition={{ duration: p.d, repeat: Infinity, ease: 'easeInOut', delay: i * 1.2 }}
-          />
-        ))}
-
-        {/* Lens flare dot */}
-        <motion.div
-          className="absolute w-2 h-2 rounded-full bg-white"
-          style={{ left: '62%', top: '22%', filter: 'blur(3px)', boxShadow: '0 0 24px 8px rgba(255,255,255,0.12)' }}
-          animate={{ opacity: [0, 0.5, 0], scale: [0.8, 1.4, 0.8] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
-        />
+        <div className="absolute rounded-full" style={{ width:420, height:420, left:'4%',  top:'18%', background:'radial-gradient(circle, rgba(225,6,0,0.055) 0%, transparent 70%)', filter:'blur(60px)', animation:'glow-float 7s ease-in-out infinite', animationDelay:'0s' }} />
+        <div className="absolute rounded-full" style={{ width:260, height:260, left:'16%', top:'62%', background:'radial-gradient(circle, rgba(225,6,0,0.038) 0%, transparent 70%)', filter:'blur(60px)', animation:'glow-float 9s ease-in-out infinite', animationDelay:'-2.2s' }} />
+        <div className="absolute rounded-full" style={{ width:310, height:310, left:'36%', top:'32%', background:'radial-gradient(circle, rgba(225,6,0,0.028) 0%, transparent 70%)', filter:'blur(60px)', animation:'glow-float 11s ease-in-out infinite', animationDelay:'-4.5s' }} />
+        <div className="absolute w-2 h-2 rounded-full bg-white" style={{ left:'62%', top:'22%', filter:'blur(3px)', boxShadow:'0 0 24px 8px rgba(255,255,255,0.10)', animation:'flare-pulse 4.5s ease-in-out infinite', animationDelay:'-1.5s' }} />
       </div>
 
-      {/* ── Hero content ─────────────────────────────────────── */}
+      {/* ── Hero content ──────────────────────────────────────── */}
       <div className="relative z-20 h-full flex flex-col justify-center px-7 sm:px-12 md:px-16 lg:px-24 pt-24">
-        <div className="max-w-[660px]">
-
-          {/* Label */}
+        <div className="max-w-[680px]">
           <AnimatePresence mode="wait">
             <motion.div
-              key={`label-${current}`}
-              initial={{ opacity: 0, x: -16 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: 12 }}
-              transition={{ duration: 0.5 }}
-              className="flex items-center gap-3 mb-7"
+              key={`content-${current}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.35, ease: 'easeInOut' }}
             >
-              <div className="h-px w-8 bg-[#E10600]" />
-              <span className="text-[10px] tracking-[0.28em] text-[#E10600] uppercase font-sans font-semibold">
-                {slide.label}
-              </span>
-              <div className="h-px w-4 bg-[#E10600]/30" />
+              {/* Label */}
+              <motion.div
+                initial={{ x: -14, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="flex items-center gap-3 mb-7"
+              >
+                <div className="h-px w-8 bg-[#E10600]" />
+                <span className="text-[10px] tracking-[0.28em] text-[#E10600] uppercase font-sans font-semibold">
+                  {slide.label}
+                </span>
+                <div className="h-px w-4 bg-[#E10600]/30" />
+              </motion.div>
+
+              {/* Heading lines */}
+              <div className="mb-8 space-y-1">
+                {slide.heading.map((line, i) => (
+                  <div key={i} className="overflow-hidden">
+                    <motion.h1
+                      initial={{ y: '105%' }}
+                      animate={{ y: 0 }}
+                      transition={{
+                        duration: 0.72,
+                        delay: 0.14 + i * 0.09,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="text-[52px] sm:text-[68px] md:text-[80px] lg:text-[96px] xl:text-[108px] font-black text-white leading-[0.91] tracking-[-0.035em]"
+                      style={{ fontFamily: '"Geist Variable", sans-serif' }}
+                    >
+                      {line}
+                    </motion.h1>
+                  </div>
+                ))}
+              </div>
+
+              {/* Description */}
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.42, ease: 'easeOut' }}
+                className="text-[15px] leading-[1.75] text-[rgba(255,255,255,0.72)] font-sans font-light max-w-[500px] mb-10"
+              >
+                {slide.description}
+              </motion.p>
+
+              {/* CTAs */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.54, ease: 'easeOut' }}
+                className="flex flex-wrap gap-4"
+              >
+                <Link
+                  to="/booking"
+                  className="px-8 py-[14px] bg-white text-[#111111] font-sans text-[11px] tracking-[0.15em] uppercase font-bold rounded-full transition-all duration-300 hover:bg-[#E10600] hover:text-white hover:shadow-[0_0_28px_rgba(225,6,0,0.45)] hover:scale-[1.03] active:scale-[0.97]"
+                >
+                  Book Your Session
+                </Link>
+                <Link
+                  to="/portfolio"
+                  className="px-8 py-[14px] bg-transparent border border-[rgba(255,255,255,0.22)] text-white font-sans text-[11px] tracking-[0.15em] uppercase font-semibold rounded-full transition-all duration-300 hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.10)] hover:shadow-[0_0_18px_rgba(225,6,0,0.20)] active:scale-[0.97]"
+                >
+                  Explore Portfolio
+                </Link>
+              </motion.div>
             </motion.div>
           </AnimatePresence>
-
-          {/* Heading — line-by-line clip reveal */}
-          <div className="mb-7 space-y-1">
-            <AnimatePresence mode="wait">
-              {slide.heading.map((line, i) => (
-                <div key={`${current}-${i}`} className="overflow-hidden">
-                  <motion.h1
-                    custom={i}
-                    variants={textLineVariant}
-                    initial="hidden"
-                    animate="visible"
-                    exit="exit"
-                    className="text-[52px] sm:text-[68px] md:text-[80px] lg:text-[96px] xl:text-[108px] font-black text-white leading-[0.91] tracking-[-0.035em]"
-                    style={{ fontFamily: '"Geist Variable", sans-serif' }}
-                  >
-                    {line}
-                  </motion.h1>
-                </div>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          {/* Description */}
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={`desc-${current}`}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.7, delay: 0.38 }}
-              className="text-[15px] leading-[1.75] text-[rgba(255,255,255,0.72)] font-sans font-light max-w-[500px] mb-10"
-            >
-              {slide.description}
-            </motion.p>
-          </AnimatePresence>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.55 }}
-            className="flex flex-wrap gap-4"
-          >
-            <Link
-              to="/booking"
-              className="relative overflow-hidden px-8 py-[14px] bg-white text-[#111111] font-sans text-[11px] tracking-[0.15em] uppercase font-bold rounded-full transition-all duration-400 hover:bg-[#E10600] hover:text-white hover:shadow-[0_0_32px_rgba(225,6,0,0.45)] hover:scale-[1.03] active:scale-[0.98]"
-            >
-              Book Your Session
-            </Link>
-            <Link
-              to="/portfolio"
-              className="px-8 py-[14px] bg-transparent border border-[rgba(255,255,255,0.22)] text-white font-sans text-[11px] tracking-[0.15em] uppercase font-semibold rounded-full transition-all duration-400 hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.10)] hover:shadow-[0_0_20px_rgba(225,6,0,0.20)] backdrop-blur-sm active:scale-[0.98]"
-            >
-              Explore Portfolio
-            </Link>
-          </motion.div>
         </div>
       </div>
 
-      {/* ── Bottom Controls ───────────────────────────────────── */}
+      {/* ── Bottom controls ───────────────────────────────────── */}
       <div className="absolute bottom-8 sm:bottom-10 inset-x-0 z-20 px-7 sm:px-12 md:px-16 lg:px-24 flex items-center justify-between gap-4">
 
-        {/* Counter + Progress bar */}
+        {/* Counter + progress bar */}
         <div className="flex items-center gap-3 shrink-0">
           <span className="text-white font-sans text-sm font-bold tabular-nums tracking-wider">
             {String(current + 1).padStart(2, '0')}
           </span>
-          <div className="w-20 sm:w-32 h-[2px] bg-white/15 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-[#E10600] rounded-full transition-none"
-              style={{ width: `${progress}%` }}
+          <div className="w-20 sm:w-32 h-[2px] bg-white/10 rounded-full overflow-hidden">
+            <motion.div
+              key={`progress-${current}`}
+              className="h-full bg-[#E10600] rounded-full origin-left"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: SLIDE_DURATION, ease: 'linear' }}
             />
           </div>
           <span className="text-[#A5A5A5] font-sans text-sm tabular-nums tracking-wider">
@@ -300,21 +285,21 @@ export default function HeroSlider() {
           </span>
         </div>
 
-        {/* Dot indicators */}
+        {/* Dots */}
         <div className="flex items-center gap-2">
           {slides.map((_, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={`Slide ${i + 1}`}
               className="p-1 flex items-center"
             >
               <motion.div
                 animate={{
                   width: i === current ? 28 : 6,
-                  backgroundColor: i === current ? '#E10600' : 'rgba(255,255,255,0.30)',
+                  backgroundColor: i === current ? '#E10600' : 'rgba(255,255,255,0.28)',
                 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="h-[3px] rounded-full"
               />
             </button>
@@ -325,29 +310,27 @@ export default function HeroSlider() {
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={prev}
+            disabled={transitioning}
             aria-label="Previous slide"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[rgba(255,255,255,0.15)] flex items-center justify-center text-white hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.12)] hover:shadow-[0_0_14px_rgba(225,6,0,0.25)] transition-all duration-300 backdrop-blur-sm"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[rgba(255,255,255,0.15)] flex items-center justify-center text-white hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.12)] hover:shadow-[0_0_14px_rgba(225,6,0,0.25)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
           <button
             onClick={next}
+            disabled={transitioning}
             aria-label="Next slide"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[rgba(255,255,255,0.15)] flex items-center justify-center text-white hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.12)] hover:shadow-[0_0_14px_rgba(225,6,0,0.25)] transition-all duration-300 backdrop-blur-sm"
+            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[rgba(255,255,255,0.15)] flex items-center justify-center text-white hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.12)] hover:shadow-[0_0_14px_rgba(225,6,0,0.25)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      {/* ── Vertical track (right side desktop) ──────────────── */}
+      {/* ── Vertical track (desktop) ──────────────────────────── */}
       <div className="hidden xl:flex absolute right-10 top-1/2 -translate-y-1/2 z-20 flex-col items-center gap-3">
         {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => goTo(i)}
-            aria-label={`Slide ${i + 1}`}
-          >
+          <button key={i} onClick={() => goTo(i)} aria-label={`Slide ${i + 1}`}>
             <motion.div
               animate={{
                 height: i === current ? 48 : 14,

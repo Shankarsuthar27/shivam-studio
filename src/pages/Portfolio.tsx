@@ -42,7 +42,7 @@ export const Portfolio = () => {
 
   return (
     <div className="bg-background text-foreground min-h-screen pt-32 pb-24 px-6 md:px-8 select-none">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl lg:max-w-[1400px] xl:max-w-[1600px] mx-auto">
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
@@ -92,19 +92,11 @@ export const Portfolio = () => {
                     src={item.src}
                     alt={item.title}
                     loading="lazy"
-                    className="w-full object-cover rounded-t-2xl transition-transform duration-700 group-hover:scale-102 filter grayscale-[15%] group-hover:grayscale-0"
+                    className="w-full object-cover rounded-2xl transition-transform duration-700 group-hover:scale-102 filter grayscale-[15%] group-hover:grayscale-0"
                   />
                   <div className="absolute top-4 right-4 w-8 h-8 bg-[#0b0b0b]/80 rounded-full flex items-center justify-center border border-border opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <Maximize2 className="w-3.5 h-3.5 text-primary" />
+                    <Maximize2 className="w-3.5 h-3.5 text-[#E10600]" />
                   </div>
-                </div>
-                
-                {/* Details Footer */}
-                <div className="p-5 border-t border-border bg-card flex flex-col gap-1 rounded-b-2xl">
-                  <span className="text-[9px] tracking-widest text-muted-foreground uppercase font-semibold font-sans">
-                    {item.category}
-                  </span>
-                  <h3 className="text-sm font-serif font-normal text-foreground leading-none">{item.title}</h3>
                 </div>
               </motion.div>
             ))}
@@ -157,21 +149,8 @@ export const Portfolio = () => {
                   transition={{ duration: 0.4 }}
                   src={filteredItems[lightboxIndex].src}
                   alt={filteredItems[lightboxIndex].title}
-                  className="max-w-full max-h-[72vh] object-contain rounded-xl border border-neutral-900"
+                  className="max-w-full max-h-[85vh] object-contain rounded-xl border border-neutral-900 shadow-[0_0_50px_rgba(0,0,0,0.8)]"
                 />
-                
-                {/* Details Footer - Flat White Card */}
-                <div className="mt-6 bg-card border border-border rounded-xl p-4 text-center max-w-sm w-full">
-                  <span className="text-[9px] tracking-widest text-muted-foreground uppercase font-semibold font-sans">
-                    {filteredItems[lightboxIndex].category}
-                  </span>
-                  <h2 className="text-base font-serif font-normal text-foreground mt-1">
-                    {filteredItems[lightboxIndex].title}
-                  </h2>
-                  <span className="text-[10px] text-muted-foreground/80 font-sans font-light mt-1.5 block">
-                    {lightboxIndex + 1} / {filteredItems.length}
-                  </span>
-                </div>
               </div>
             </motion.div>
           )}

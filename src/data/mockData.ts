@@ -149,7 +149,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "s1",
     title: "Wedding Shoot",
-    price: "$1,800",
+    price: "₹1,800",
     duration: "8 Hours",
     image: "/img1.jpg",
     features: ["Single photographer", "400+ High-res photos", "Online digital gallery", "Standard editing style", "Print release code"],
@@ -157,7 +157,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "s2",
     title: "Pre Wedding",
-    price: "$850",
+    price: "₹850",
     duration: "4 Hours",
     image: "/img2.jpg",
     features: ["2 Outdoor locations", "150+ Edited images", "Styling consultation", "Reel/Teaser video clip", "Digital print delivery"],
@@ -165,7 +165,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "s3",
     title: "Baby Shoot",
-    price: "$450",
+    price: "₹450",
     duration: "2 Hours",
     image: "/img3.jpg",
     features: ["Warm studio space", "Props & wraps provided", "30 Fine-art edited photos", "Parents & siblings included", "Premium digital download"],
@@ -173,7 +173,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "s4",
     title: "Birthday",
-    price: "$600",
+    price: "₹600",
     duration: "3 Hours",
     image: "/img4.jpg",
     features: ["Event candid coverage", "Family group portraits", "100+ Edited digital files", "Quick 5-day delivery turn", "High-res download link"],
@@ -181,7 +181,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "s5",
     title: "Product Photography",
-    price: "$750",
+    price: "₹750",
     duration: "Half Day",
     image: "/img5.jpg",
     features: ["Studio lighting setup", "Plain & creative background", "50 Hero commercial shots", "High-detail retouching", "Commercial use license"],
@@ -189,7 +189,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "s6",
     title: "Fashion Photography",
-    price: "$1,200",
+    price: "₹1,200",
     duration: "6 Hours",
     image: "/img6.jpg",
     features: ["Model styling setup", "Studio & outdoor sets", "80 Retouched magazine images", "Full lookbook layout PDF", "Social media cut version"],
@@ -197,7 +197,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "s7",
     title: "Studio Portrait",
-    price: "$350",
+    price: "₹350",
     duration: "1 Hour",
     image: "/img7.jpg",
     features: ["Creative light design", "3 Outfit selections", "15 Hand-retouched files", "Modern corporate & creative", "Digital download"],
@@ -205,7 +205,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "s8",
     title: "Drone Photography",
-    price: "$500",
+    price: "₹500",
     duration: "2 Hours",
     image: "/img8.jpg",
     features: ["FAA licensed operator", "4K Aerial video footage", "25 Aerial high-res shots", "Landscape & real estate focus", "All raw footage shared"],
@@ -213,7 +213,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "s9",
     title: "Corporate Shoot",
-    price: "$950",
+    price: "₹950",
     duration: "4 Hours",
     image: "/img9.jpg",
     features: ["Team group portraits", "Individual staff headshots", "Office environment candid", "PR & website license", "Digital high-res folder"],
@@ -221,7 +221,7 @@ export const servicesData: ServiceItem[] = [
   {
     id: "s10",
     title: "Event Photography",
-    price: "$900",
+    price: "₹900",
     duration: "5 Hours",
     image: "/img10.jpg",
     features: ["Corporate / Private gala", "Keynote speaker focus", "200+ Candids & group pics", "Fast 48h highlight drop", "Online share gallery link"],
@@ -231,7 +231,7 @@ export const servicesData: ServiceItem[] = [
 export const pricingPackages: PricingPackage[] = [
   {
     name: "Basic",
-    price: "$399",
+    price: "₹399",
     duration: "1 Hour",
     editedPhotos: "15 Photos",
     album: "Digital Only",
@@ -241,7 +241,7 @@ export const pricingPackages: PricingPackage[] = [
   },
   {
     name: "Standard",
-    price: "$799",
+    price: "₹799",
     duration: "3 Hours",
     editedPhotos: "40 Photos",
     album: "Softcover Photo Book",
@@ -252,7 +252,7 @@ export const pricingPackages: PricingPackage[] = [
   },
   {
     name: "Premium",
-    price: "$1,499",
+    price: "₹1,499",
     duration: "6 Hours",
     editedPhotos: "100 Photos",
     album: "Luxury Hardcover Album",
@@ -262,7 +262,7 @@ export const pricingPackages: PricingPackage[] = [
   },
   {
     name: "Luxury",
-    price: "$2,999",
+    price: "₹2,999",
     duration: "Full Day (12h)",
     editedPhotos: "Unlimited / All Files",
     album: "Premium Leather Box & Album",
