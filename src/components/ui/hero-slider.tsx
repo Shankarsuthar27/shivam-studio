@@ -220,7 +220,7 @@ export default function HeroSlider() {
                         delay: 0.14 + i * 0.09,
                         ease: [0.16, 1, 0.3, 1],
                       }}
-                      className="text-[38px] xs:text-[44px] sm:text-[64px] md:text-[80px] lg:text-[96px] xl:text-[108px] font-black text-white leading-[0.93] tracking-[-0.035em] uppercase"
+                      className="text-[26px] xs:text-[32px] sm:text-[44px] md:text-[58px] lg:text-[72px] xl:text-[84px] font-black text-white leading-[0.93] tracking-[-0.035em] uppercase"
                       style={{ fontFamily: '"Geist Variable", sans-serif' }}
                     >
                       {line}
@@ -234,7 +234,7 @@ export default function HeroSlider() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.42, ease: 'easeOut' }}
-                className="text-[13px] sm:text-[15px] leading-[1.6] sm:leading-[1.75] text-[rgba(255,255,255,0.72)] font-sans font-light max-w-[500px] mb-8 sm:mb-10 text-center md:text-left mx-auto md:mx-0"
+                className="text-[11px] sm:text-[13px] leading-[1.6] sm:leading-[1.75] text-[rgba(255,255,255,0.72)] font-sans font-light max-w-[500px] mb-8 sm:mb-10 text-center md:text-left mx-auto md:mx-0"
               >
                 {slide.description}
               </motion.p>

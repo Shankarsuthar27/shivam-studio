@@ -84,7 +84,7 @@ export default function StickyScroll() {
                 <img
                   src={src}
                   alt={`Studio work ${i + 1}`}
-                  className="transition-all duration-300 w-full h-96 align-bottom object-cover rounded-md md:grayscale md:hover:grayscale-0"
+                  className="transition-all duration-300 w-full h-96 align-bottom object-cover rounded-md"
                 />
               </figure>
             ))}
@@ -97,7 +97,7 @@ export default function StickyScroll() {
                 <img
                   src={src}
                   alt={`Studio featured ${i + 1}`}
-                  className="transition-all duration-300 h-full w-full align-bottom object-cover rounded-md md:grayscale md:hover:grayscale-0"
+                  className="transition-all duration-300 h-full w-full align-bottom object-cover rounded-md"
                 />
               </figure>
             ))}
@@ -110,7 +110,7 @@ export default function StickyScroll() {
                 <img
                   src={src}
                   alt={`Studio editorial ${i + 1}`}
-                  className="transition-all duration-300 w-full h-96 align-bottom object-cover rounded-md md:grayscale md:hover:grayscale-0"
+                  className="transition-all duration-300 w-full h-96 align-bottom object-cover rounded-md"
                 />
               </figure>
             ))}
