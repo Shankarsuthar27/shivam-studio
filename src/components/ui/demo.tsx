@@ -206,9 +206,9 @@ export const Demo = () => {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="text-[10px] tracking-[0.2em] font-sans font-semibold text-[#D4AF37] uppercase flex items-center justify-center gap-1.5 mb-6"
+          className="text-[10px] tracking-[0.2em] font-sans font-semibold text-[#E10600] uppercase flex items-center justify-center gap-1.5 mb-6"
         >
-          <Camera className="w-3.5 h-3.5 text-[#D4AF37] stroke-[1.5]" />
+          <Camera className="w-3.5 h-3.5 text-[#E10600] stroke-[1.5]" />
           Award Winning Photography Studio
         </motion.span>
 
@@ -242,13 +242,13 @@ export const Demo = () => {
         >
           <Link
             to="/booking"
-            className="px-6 py-3.5 bg-[#D4AF37] hover:bg-[#F5E6B3] text-black font-sans text-[10px] tracking-widest uppercase font-bold rounded-full transition-colors duration-300 animate-pulse-subtle"
+            className="px-6 py-3.5 bg-[#E10600] hover:bg-[#FF2B2B] text-white font-sans text-[10px] tracking-widest uppercase font-bold rounded-full transition-all duration-300 shadow-[0_0_20px_rgba(225,6,0,0.35)]"
           >
             Book Your Shoot
           </Link>
           <Link
             to="/portfolio"
-            className="px-6 py-3.5 bg-[#161616] border border-border hover:border-[#D4AF37] text-white font-sans text-[10px] tracking-widest uppercase font-semibold rounded-full transition-colors duration-300"
+            className="px-6 py-3.5 bg-transparent border border-[rgba(255,255,255,0.15)] hover:border-[#E10600] text-white font-sans text-[10px] tracking-widest uppercase font-semibold rounded-full transition-colors duration-300"
           >
             View Portfolio
           </Link>

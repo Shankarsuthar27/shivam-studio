@@ -26,7 +26,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="flex flex-col min-h-screen bg-[#0B0B0B] text-white selection:bg-[#D4AF37]/30 selection:text-[#D4AF37]">
+      <div className="flex flex-col min-h-screen bg-[#121212] text-white selection:bg-[#E10600]/30 selection:text-[#FF2B2B]">
         {/* Sticky Navbar */}
         <Navbar />
 

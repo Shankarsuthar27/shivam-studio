@@ -1,4 +1,4 @@
-import { Demo } from "../components/ui/demo";
+import HeroSlider from "../components/ui/hero-slider";
 import { AnimatedCounter } from "../components/shared/AnimatedCounter";
 import StickyScroll from "../components/ui/sticky-scroll";
 import { Link } from "react-router-dom";
@@ -40,7 +40,7 @@ export const Home = () => {
     <div className="bg-background text-foreground select-none">
       
       {/* Hero Section */}
-      <Demo />
+      <HeroSlider />
 
       {/* Categories Grid - Restyled to flat white surfaces with border */}
       <section className="py-24 px-6 md:px-8 max-w-7xl mx-auto border-t border-border">

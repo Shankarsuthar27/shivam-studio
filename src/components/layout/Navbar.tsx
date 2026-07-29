@@ -14,131 +14,178 @@ const navLinks = [
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
 
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 72);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <>
-      {/* Floating Wrapper */}
-      <div className="fixed top-6 left-0 right-0 z-50 px-6 flex justify-center pointer-events-none">
-        <motion.nav
-          initial={{ y: -20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="w-full max-w-5xl bg-[#0d0d0d] border border-white/12 rounded-full px-6 py-2.5 flex items-center justify-between pointer-events-auto select-none"
+      {/* ── Floating / Glass Navbar ─────────────────────────── */}
+      <motion.header
+        initial={{ y: -24, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? "pt-0"
+            : "pt-5 px-5"
+        }`}
+      >
+        <nav
+          className={`
+            flex items-center justify-between select-none transition-all duration-500
+            ${scrolled
+              ? "px-8 py-4 bg-[rgba(0,0,0,0.72)] backdrop-blur-[20px] border-b border-[rgba(255,255,255,0.06)] shadow-[0_8px_40px_rgba(0,0,0,0.55)]"
+              : "px-6 py-3 max-w-5xl mx-auto bg-[rgba(0,0,0,0.35)] backdrop-blur-[16px] border border-[rgba(255,255,255,0.08)] rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.40)]"
+            }
+          `}
         >
-          {/* Logo on Left */}
+          {/* Logo */}
           <Link
             to="/"
-            className="flex items-center gap-2 text-white font-bold tracking-tight group shrink-0"
+            className="flex items-center gap-2.5 text-white shrink-0 group"
           >
-            <Camera className="w-4 h-4 text-white stroke-[1.5]" />
-            <span className="font-serif font-light text-sm tracking-widest uppercase">SHIVAM STUDIO</span>
+            <div className="relative">
+              <Camera className="w-[18px] h-[18px] text-[#E10600] stroke-[1.5] transition-transform duration-300 group-hover:scale-110" />
+              <motion.div
+                className="absolute inset-0 rounded-full bg-[#E10600]"
+                animate={{ scale: [1, 1.8, 1], opacity: [0.3, 0, 0.3] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+              />
+            </div>
+            <span className="font-serif font-light text-sm tracking-[0.2em] uppercase text-white">
+              SHIVAM STUDIO
+            </span>
           </Link>
 
-          {/* Centered Navigation Links (Desktop) */}
-          <div className="hidden lg:flex items-center gap-6">
+          {/* Desktop Nav Links */}
+          <div className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
                 <Link
                   key={link.label}
                   to={link.path}
-                  className={`text-[11px] tracking-widest uppercase font-sans font-medium transition-colors duration-300 ${
-                    isActive ? "text-white" : "text-[#9a9796] hover:text-white"
-                  }`}
+                  className="relative group text-[11px] tracking-[0.15em] uppercase font-sans font-medium transition-colors duration-300"
                 >
-                  {link.label}
+                  <span className={isActive ? "text-[#E10600]" : "text-[#A5A5A5] group-hover:text-white"}>
+                    {link.label}
+                  </span>
+                  {/* Underline animation */}
+                  <span className={`absolute -bottom-1 left-0 h-[1px] bg-[#E10600] transition-all duration-350 ease-out ${isActive ? "w-full" : "w-0 group-hover:w-full"}`} />
                 </Link>
               );
             })}
           </div>
 
-          {/* Centered Search (Desktop) */}
-          <div className="hidden md:flex items-center bg-[#161616] border border-white/8 rounded-full px-3 py-1.5 w-40 lg:w-48 gap-2 group">
-            <Search className="w-3.5 h-3.5 text-[#9a9796] group-focus-within:text-white transition-colors" />
-            <input
-              type="text"
-              placeholder="Search gallery..."
-              className="bg-transparent border-none outline-none text-xs text-white placeholder-neutral-500 w-full font-sans font-light"
-            />
-          </div>
+          {/* Desktop Right Actions */}
+          <div className="hidden md:flex items-center gap-3 shrink-0">
+            {/* Search */}
+            <div className="hidden md:flex items-center bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.08)] rounded-full px-3.5 py-2 w-40 gap-2 group transition-all duration-300 focus-within:border-[rgba(225,6,0,0.4)] focus-within:bg-[rgba(225,6,0,0.04)]">
+              <Search className="w-3.5 h-3.5 text-[#A5A5A5] group-focus-within:text-[#E10600] transition-colors shrink-0" />
+              <input
+                type="text"
+                placeholder="Search..."
+                className="bg-transparent border-none outline-none text-xs text-white placeholder-[#555] w-full font-sans"
+              />
+            </div>
 
-          {/* Actions on Right */}
-          <div className="hidden md:flex items-center gap-4 shrink-0">
             <Link
               to="/contact"
-              className="text-[#9a9796] hover:text-white p-1 transition-colors"
-              aria-label="Account Login"
+              className="text-[#A5A5A5] hover:text-[#E10600] p-1.5 transition-colors duration-300"
+              aria-label="Contact"
             >
               <User className="w-4 h-4 stroke-[1.5]" />
             </Link>
+
             <Link
               to="/booking"
-              className="px-4 py-2 bg-white hover:bg-neutral-200 text-[#0d0d0d] font-sans text-[10px] tracking-widest uppercase rounded-full transition-colors duration-300 font-semibold"
+              className="px-5 py-2.5 bg-[#E10600] hover:bg-[#FF2B2B] text-white font-sans text-[10px] tracking-[0.15em] uppercase rounded-full transition-all duration-300 font-bold shadow-[0_0_20px_rgba(225,6,0,0.35)] hover:shadow-[0_0_30px_rgba(225,6,0,0.55)] hover:scale-[1.03] active:scale-[0.97]"
             >
               Book Now
             </Link>
           </div>
 
-          {/* Mobile Toggle */}
+          {/* Mobile Actions */}
           <div className="flex md:hidden items-center gap-3">
             <Link
               to="/booking"
-              className="px-3.5 py-1.5 bg-white text-[#0d0d0d] font-sans text-[9px] tracking-widest uppercase rounded-full font-semibold"
+              className="px-4 py-2 bg-[#E10600] hover:bg-[#FF2B2B] text-white font-sans text-[9px] tracking-[0.15em] uppercase rounded-full font-bold shadow-[0_0_12px_rgba(225,6,0,0.35)]"
             >
               Book
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="text-white hover:text-neutral-300 transition-colors"
+              className="text-white hover:text-[#E10600] transition-colors duration-300 p-1"
               aria-label="Toggle Menu"
             >
-              {isOpen ? <X className="w-5 h-5 stroke-[1.5]" /> : <Menu className="w-5 h-5 stroke-[1.5]" />}
+              <AnimatePresence mode="wait">
+                {isOpen ? (
+                  <motion.div key="x" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                    <X className="w-5 h-5 stroke-[1.5]" />
+                  </motion.div>
+                ) : (
+                  <motion.div key="menu" initial={{ rotate: 90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: -90, opacity: 0 }} transition={{ duration: 0.2 }}>
+                    <Menu className="w-5 h-5 stroke-[1.5]" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </button>
           </div>
-        </motion.nav>
-      </div>
+        </nav>
+      </motion.header>
 
-      {/* Mobile Drawer */}
+      {/* ── Mobile Drawer ────────────────────────────────────── */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-x-6 top-24 z-40 bg-[#0d0d0d] border border-white/12 rounded-2xl md:hidden py-6 px-6 flex flex-col gap-4 shadow-md"
+            initial={{ opacity: 0, y: -12, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.97 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-x-5 top-[88px] z-40 bg-[rgba(18,18,18,0.96)] backdrop-blur-[24px] border border-[rgba(255,255,255,0.08)] rounded-2xl md:hidden py-7 px-6 flex flex-col gap-5 shadow-[0_24px_60px_rgba(0,0,0,0.6)]"
           >
-            <div className="flex flex-col gap-3.5">
-              {navLinks.map((link) => {
+            <div className="flex flex-col gap-4">
+              {navLinks.map((link, i) => {
                 const isActive = location.pathname === link.path;
                 return (
-                  <Link
+                  <motion.div
                     key={link.label}
-                    to={link.path}
-                    className={`text-xs tracking-widest uppercase font-medium font-sans ${
-                      isActive ? "text-white" : "text-[#9a9796] hover:text-white"
-                    }`}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.05, duration: 0.3 }}
                   >
-                    {link.label}
-                  </Link>
+                    <Link
+                      to={link.path}
+                      className={`flex items-center gap-3 text-[11px] tracking-[0.18em] uppercase font-medium font-sans transition-colors duration-200 ${
+                        isActive ? "text-[#E10600]" : "text-[#A5A5A5] hover:text-white"
+                      }`}
+                    >
+                      {isActive && <div className="w-4 h-[1px] bg-[#E10600]" />}
+                      {link.label}
+                    </Link>
+                  </motion.div>
                 );
               })}
             </div>
-            
-            <div className="h-[1px] bg-white/10 w-full"></div>
-            
-            {/* Search Input for Mobile */}
-            <div className="flex items-center bg-[#161616] border border-white/8 rounded-full px-3.5 py-2 w-full gap-2">
-              <Search className="w-4 h-4 text-[#9a9796]" />
+
+            <div className="h-px bg-[rgba(255,255,255,0.07)]" />
+
+            <div className="flex items-center bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.08)] rounded-full px-4 py-2.5 gap-2">
+              <Search className="w-4 h-4 text-[#A5A5A5] shrink-0" />
               <input
                 type="text"
                 placeholder="Search gallery..."
-                className="bg-transparent border-none outline-none text-xs text-white placeholder-neutral-500 w-full font-sans"
+                className="bg-transparent border-none outline-none text-xs text-white placeholder-[#555] w-full font-sans"
               />
             </div>
           </motion.div>

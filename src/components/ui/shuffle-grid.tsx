@@ -138,7 +138,7 @@ export const ShuffleGrid = () => {
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 filter brightness-90 group-hover:brightness-100"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-3">
-            <span className="text-[10px] tracking-widest text-[#D4AF37] uppercase font-semibold">
+            <span className="text-[10px] tracking-widest text-[#E10600] uppercase font-semibold">
               {sq.category}
             </span>
           </div>

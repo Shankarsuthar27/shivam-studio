@@ -4,26 +4,41 @@
 @import "@fontsource-variable/geist";
 
 @theme {
-  --color-border: #222222;
-  --color-input: #222222;
-  --color-ring: #D4AF37;
-  --color-background: #0B0B0B;
-  --color-foreground: #ffffff;
-  --color-primary: #D4AF37;
-  --color-primary-foreground: #0B0B0B;
-  --color-secondary: #161616;
-  --color-secondary-foreground: #ffffff;
+  /* ── Borders & Inputs ─────────────────────────────── */
+  --color-border: rgba(255,255,255,0.08);
+  --color-input: #1E1E1E;
+  --color-ring: #E10600;
+
+  /* ── Backgrounds ──────────────────────────────────── */
+  --color-background: #121212;
+  --color-foreground: #FFFFFF;
+
+  /* ── Primary Accent — Luxury Camera Red ──────────── */
+  --color-primary: #E10600;
+  --color-primary-foreground: #FFFFFF;
+
+  /* ── Secondary Surface ────────────────────────────── */
+  --color-secondary: #1E1E1E;
+  --color-secondary-foreground: #D9D9D9;
+
+  /* ── Destructive ──────────────────────────────────── */
   --color-destructive: #dc2626;
   --color-destructive-foreground: #ffffff;
-  --color-muted: #161616;
-  --color-muted-foreground: #A8A8A8;
-  --color-accent: #F5E6B3;
-  --color-accent-foreground: #0B0B0B;
-  --color-popover: #161616;
-  --color-popover-foreground: #ffffff;
-  --color-card: #161616;
-  --color-card-foreground: #ffffff;
-  
+
+  /* ── Muted ────────────────────────────────────────── */
+  --color-muted: #1E1E1E;
+  --color-muted-foreground: #A5A5A5;
+
+  /* ── Accent hover state ───────────────────────────── */
+  --color-accent: #FF2B2B;
+  --color-accent-foreground: #FFFFFF;
+
+  /* ── Popover / Card ──────────────────────────────── */
+  --color-popover: #1E1E1E;
+  --color-popover-foreground: #FFFFFF;
+  --color-card: #1E1E1E;
+  --color-card-foreground: #FFFFFF;
+
   --font-serif: 'Fraunces', 'Georgia', serif;
 }
 
@@ -33,42 +48,61 @@
     --font-sans: 'Geist Variable', sans-serif;
   }
   :root {
-    --background: #0B0B0B;
-    --foreground: #ffffff;
-    --card: #161616;
-    --card-foreground: #ffffff;
-    --popover: #161616;
-    --popover-foreground: #ffffff;
-    --primary: #D4AF37;
-    --primary-foreground: #0B0B0B;
-    --secondary: #161616;
-    --secondary-foreground: #ffffff;
-    --muted: #161616;
-    --muted-foreground: #A8A8A8;
-    --accent: #F5E6B3;
-    --accent-foreground: #0B0B0B;
+    /* Cinematic dark */
+    --background: #121212;
+    --foreground: #FFFFFF;
+
+    --card: #1E1E1E;
+    --card-foreground: #FFFFFF;
+
+    --popover: #1E1E1E;
+    --popover-foreground: #FFFFFF;
+
+    /* Luxury Camera Red */
+    --primary: #E10600;
+    --primary-foreground: #FFFFFF;
+
+    --secondary: #1E1E1E;
+    --secondary-foreground: #D9D9D9;
+
+    --muted: #1E1E1E;
+    --muted-foreground: #A5A5A5;
+
+    /* Accent = hover-red */
+    --accent: #FF2B2B;
+    --accent-foreground: #FFFFFF;
+
     --destructive: #dc2626;
-    --border: #222222;
-    --input: #222222;
-    --ring: #D4AF37;
-    --radius: 1rem; /* 16px */
+
+    /* Subtle white-glass border */
+    --border: rgba(255,255,255,0.08);
+    --input: #1E1E1E;
+    --ring: #E10600;
+
+    --radius: 1.25rem; /* 20px */
+
+    /* Custom tokens for glow effects */
+    --accent-glow: rgba(225,6,0,0.35);
+    --shadow: 0 20px 50px rgba(0,0,0,0.45);
   }
 
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: var(--font-serif), 'Georgia', serif;
   }
+
   html {
     font-family: var(--font-serif), 'Georgia', serif;
   }
-  
+
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif), 'Georgia', serif;
-    letter-spacing: -0.05em;
-    font-weight: 350;
-    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-weight: 400;
+    line-height: 1.0;
   }
 }

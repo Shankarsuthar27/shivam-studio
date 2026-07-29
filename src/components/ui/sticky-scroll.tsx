@@ -52,7 +52,7 @@ export default function StickyScroll() {
       <div className="wrapper">
         <section className="text-white h-screen w-full bg-background grid place-content-center sticky top-0 z-0 overflow-hidden">
           {/* Gold dot-grid pattern */}
-          <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#D4AF3730_1px,transparent_1px),linear-gradient(to_bottom,#D4AF3730_1px,transparent_1px)] bg-[size:54px_54px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+          <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#E1060030_1px,transparent_1px),linear-gradient(to_bottom,#E1060030_1px,transparent_1px)] bg-[size:54px_54px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
 
           <div className="relative z-10 text-center px-8">
             <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-primary uppercase block mb-5">
@@ -121,7 +121,7 @@ export default function StickyScroll() {
 
       {/* ── Footer strip ────────────────────────────────────── */}
       <div className="group bg-background relative z-10">
-        <h2 className="text-[16vw] translate-y-20 leading-[100%] uppercase font-serif font-semibold text-center bg-gradient-to-r from-[#D4AF37] to-[#6b5a1e] bg-clip-text text-transparent transition-all ease-linear select-none">
+        <h2 className="text-[16vw] translate-y-20 leading-[100%] uppercase font-serif font-semibold text-center bg-gradient-to-r from-[#E10600] to-[#7a0000] bg-clip-text text-transparent transition-all ease-linear select-none">
           Shivam Studio
         </h2>
         <div className="bg-background border-t border-border h-40 relative z-10 grid place-content-center rounded-tl-full rounded-tr-full">
