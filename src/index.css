@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@theme {
+  --color-border: #222222;
+  --color-input: #222222;
+  --color-ring: #D4AF37;
+  --color-background: #0B0B0B;
+  --color-foreground: #ffffff;
+  --color-primary: #D4AF37;
+  --color-primary-foreground: #0B0B0B;
+  --color-secondary: #161616;
+  --color-secondary-foreground: #ffffff;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-muted: #161616;
+  --color-muted-foreground: #A8A8A8;
+  --color-accent: #F5E6B3;
+  --color-accent-foreground: #0B0B0B;
+  --color-popover: #161616;
+  --color-popover-foreground: #ffffff;
+  --color-card: #161616;
+  --color-card-foreground: #ffffff;
+  
+  --font-serif: 'Fraunces', 'Georgia', serif;
+}
+
+@layer base {
+  .theme {
+    --font-heading: var(--font-serif);
+    --font-sans: 'Geist Variable', sans-serif;
+  }
+  :root {
+    --background: #0B0B0B;
+    --foreground: #ffffff;
+    --card: #161616;
+    --card-foreground: #ffffff;
+    --popover: #161616;
+    --popover-foreground: #ffffff;
+    --primary: #D4AF37;
+    --primary-foreground: #0B0B0B;
+    --secondary: #161616;
+    --secondary-foreground: #ffffff;
+    --muted: #161616;
+    --muted-foreground: #A8A8A8;
+    --accent: #F5E6B3;
+    --accent-foreground: #0B0B0B;
+    --destructive: #dc2626;
+    --border: #222222;
+    --input: #222222;
+    --ring: #D4AF37;
+    --radius: 1rem; /* 16px */
+  }
+
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-serif), 'Georgia', serif;
+  }
+  html {
+    font-family: var(--font-serif), 'Georgia', serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif), 'Georgia', serif;
+    letter-spacing: -0.05em;
+    font-weight: 350;
+    line-height: 0.95;
+  }
+}
