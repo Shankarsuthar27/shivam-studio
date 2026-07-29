@@ -1,6 +1,7 @@
 import HeroSlider from "../components/ui/hero-slider";
 import { AnimatedCounter } from "../components/shared/AnimatedCounter";
 import StickyScroll from "../components/ui/sticky-scroll";
+import DraggableTicker from "../components/shared/draggable-ticker";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -98,49 +99,72 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* Featured Portfolio Preview - Cosmos style grid */}
-      <section className="py-24 bg-card border-t border-border">
-        <div className="max-w-7xl mx-auto px-6 md:px-8">
+      {/* Featured Portfolio Preview - Katherine Pihl Style Wall */}
+      <section className="py-24 bg-[#ffffff] text-black border-t border-[#b3b3b3]/20">
+        <div className="max-w-7xl lg:max-w-[1400px] xl:max-w-[1600px] mx-auto px-6 md:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
             <div>
-              <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-muted-foreground uppercase">Selected Works</span>
-              <h2 className="text-4xl md:text-5xl font-serif mt-3 text-foreground">Visual Stories</h2>
+              <span className="text-[10px] tracking-[0.07em] font-sans font-light text-[#999999] uppercase">Selected Works</span>
+              <h2 className="text-4xl md:text-5xl font-serif mt-3 text-black tracking-[-0.02em] font-light">Visual Stories</h2>
             </div>
             <Link
               to="/portfolio"
-              className="flex items-center gap-1 text-xs text-foreground hover:text-primary transition-colors mt-4 md:mt-0 font-sans tracking-widest uppercase font-semibold"
+              className="flex items-center gap-1.5 text-xs text-black hover:opacity-75 transition-opacity mt-4 md:mt-0 font-sans tracking-[0.07em] uppercase font-light border-b border-black pb-0.5"
             >
-              Explore Full Portfolio <ChevronRight className="w-3.5 h-3.5" />
+              Explore Full Portfolio <ChevronRight className="w-3 h-3 text-black" />
             </Link>
           </div>
           
           {/* Flat 3-column layout */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {portfolioItems.slice(0, 3).map((item, index) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+            {portfolioItems.slice(0, 6).map((item, index) => (
               <motion.div
                 key={item.id}
-                initial={{ opacity: 0, y: 50, scale: 0.98 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ duration: 0.8, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="group bg-background rounded-2xl overflow-hidden border border-border cursor-pointer flex flex-col"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.05 }}
+                className="flex flex-col gap-3 group cursor-pointer"
               >
-                <div className="relative aspect-[4/3] overflow-hidden shrink-0">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-none border-0 shadow-none bg-neutral-100 shrink-0">
                   <img
                     src={item.src}
                     alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102 filter grayscale"
+                    className="w-full h-full object-cover rounded-none transition-opacity duration-300 group-hover:opacity-90 filter grayscale-[10%]"
                   />
+                  {/* Display Title Overlay - Ryhmes/Playfair Style */}
+                  <div className="absolute bottom-4 left-4 z-10 pointer-events-none">
+                    <span 
+                      className="text-2xl md:text-3xl font-serif font-light text-white tracking-[-0.03em] drop-shadow-sm uppercase"
+                      style={{ fontWeight: 300 }}
+                    >
+                      {item.title}
+                    </span>
+                  </div>
+                  {/* Date stamp - Publication byline */}
+                  <div className="absolute top-4 right-4 z-10 pointer-events-none">
+                    <span className="text-[10px] tracking-[0.07em] font-sans font-normal text-white uppercase bg-black/35 px-2.5 py-1 backdrop-blur-sm">
+                      MOMENT • 2026
+                    </span>
+                  </div>
                 </div>
-                <div className="p-5 flex flex-col gap-1 bg-card">
-                  <span className="text-[9px] tracking-widest text-muted-foreground uppercase font-semibold font-sans">{item.category}</span>
-                  <h3 className="text-base font-serif text-foreground font-normal">{item.title}</h3>
+                {/* Project Label - Left Aligned Stack */}
+                <div className="flex flex-col gap-1 pr-4">
+                  <span className="text-[13px] font-sans font-medium text-black">
+                    {item.title}
+                  </span>
+                  <span className="text-[13px] font-sans font-normal text-[#999999]">
+                    {item.category}
+                  </span>
                 </div>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Draggable Ticker */}
+      <DraggableTicker />
 
       {/* Testimonials - Restyled, monochrome */}
       <section className="py-24 max-w-7xl mx-auto px-6 md:px-8 border-t border-border">
