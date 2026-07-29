@@ -13,7 +13,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 const slides = [
   {
     id: 0,
-    image: '/1.jpg',
+    image: '/img6.jpg',
     label: 'PHOTOGRAPHY AGENCY',
     heading: ['Turning Real', 'Moments Into', 'Timeless Art'],
     description:
@@ -21,7 +21,7 @@ const slides = [
   },
   {
     id: 1,
-    image: '/2.jpg',
+    image: '/img10.jpg',
     label: 'CINEMATIC FILMMAKING',
     heading: ['Every Frame', 'Tells Your', 'Story.'],
     description:
@@ -183,8 +183,8 @@ export default function HeroSlider() {
       </div>
 
       {/* ── Hero content ──────────────────────────────────────── */}
-      <div className="relative z-20 h-full flex flex-col justify-center px-7 sm:px-12 md:px-16 lg:px-24 pt-24">
-        <div className="max-w-[680px]">
+      <div className="relative z-20 h-full flex flex-col justify-center px-6 sm:px-12 md:px-16 lg:px-24 pt-20 text-center md:text-left items-center md:items-start">
+        <div className="max-w-[680px] w-full flex flex-col items-center md:items-start">
           <AnimatePresence mode="wait">
             <motion.div
               key={`content-${current}`}
@@ -192,23 +192,24 @@ export default function HeroSlider() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.35, ease: 'easeInOut' }}
+              className="w-full flex flex-col items-center md:items-start"
             >
               {/* Label */}
               <motion.div
                 initial={{ x: -14, opacity: 0 }}
                 animate={{ x: 0, opacity: 1 }}
                 transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="flex items-center gap-3 mb-7"
+                className="flex items-center gap-3 mb-6 justify-center md:justify-start"
               >
                 <div className="h-px w-8 bg-[#E10600]" />
-                <span className="text-[10px] tracking-[0.28em] text-[#E10600] uppercase font-sans font-semibold">
+                <span className="text-[9px] sm:text-[10px] tracking-[0.28em] text-[#E10600] uppercase font-sans font-semibold">
                   {slide.label}
                 </span>
                 <div className="h-px w-4 bg-[#E10600]/30" />
               </motion.div>
 
               {/* Heading lines */}
-              <div className="mb-8 space-y-1">
+              <div className="mb-6 sm:mb-8 space-y-1 sm:space-y-2 w-full text-center md:text-left">
                 {slide.heading.map((line, i) => (
                   <div key={i} className="overflow-hidden">
                     <motion.h1
@@ -219,7 +220,7 @@ export default function HeroSlider() {
                         delay: 0.14 + i * 0.09,
                         ease: [0.16, 1, 0.3, 1],
                       }}
-                      className="text-[52px] sm:text-[68px] md:text-[80px] lg:text-[96px] xl:text-[108px] font-black text-white leading-[0.91] tracking-[-0.035em]"
+                      className="text-[38px] xs:text-[44px] sm:text-[64px] md:text-[80px] lg:text-[96px] xl:text-[108px] font-black text-white leading-[0.93] tracking-[-0.035em] uppercase"
                       style={{ fontFamily: '"Geist Variable", sans-serif' }}
                     >
                       {line}
@@ -233,7 +234,7 @@ export default function HeroSlider() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.42, ease: 'easeOut' }}
-                className="text-[15px] leading-[1.75] text-[rgba(255,255,255,0.72)] font-sans font-light max-w-[500px] mb-10"
+                className="text-[13px] sm:text-[15px] leading-[1.6] sm:leading-[1.75] text-[rgba(255,255,255,0.72)] font-sans font-light max-w-[500px] mb-8 sm:mb-10 text-center md:text-left mx-auto md:mx-0"
               >
                 {slide.description}
               </motion.p>
@@ -243,17 +244,17 @@ export default function HeroSlider() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.54, ease: 'easeOut' }}
-                className="flex flex-wrap gap-4"
+                className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 w-full sm:w-auto items-stretch sm:items-center justify-center md:justify-start"
               >
                 <Link
                   to="/booking"
-                  className="px-8 py-[14px] bg-white text-[#111111] font-sans text-[11px] tracking-[0.15em] uppercase font-bold rounded-full transition-all duration-300 hover:bg-[#E10600] hover:text-white hover:shadow-[0_0_28px_rgba(225,6,0,0.45)] hover:scale-[1.03] active:scale-[0.97]"
+                  className="px-8 py-[14px] bg-white text-[#111111] font-sans text-[11px] tracking-[0.15em] uppercase font-bold rounded-full transition-all duration-300 hover:bg-[#E10600] hover:text-white hover:shadow-[0_0_28px_rgba(225,6,0,0.45)] hover:scale-[1.03] active:scale-[0.97] text-center"
                 >
                   Book Your Session
                 </Link>
                 <Link
                   to="/portfolio"
-                  className="px-8 py-[14px] bg-transparent border border-[rgba(255,255,255,0.22)] text-white font-sans text-[11px] tracking-[0.15em] uppercase font-semibold rounded-full transition-all duration-300 hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.10)] hover:shadow-[0_0_18px_rgba(225,6,0,0.20)] active:scale-[0.97]"
+                  className="px-8 py-[14px] bg-transparent border border-[rgba(255,255,255,0.22)] text-white font-sans text-[11px] tracking-[0.15em] uppercase font-semibold rounded-full transition-all duration-300 hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.10)] hover:shadow-[0_0_18px_rgba(225,6,0,0.20)] active:scale-[0.97] text-center"
                 >
                   Explore Portfolio
                 </Link>
@@ -264,14 +265,14 @@ export default function HeroSlider() {
       </div>
 
       {/* ── Bottom controls ───────────────────────────────────── */}
-      <div className="absolute bottom-8 sm:bottom-10 inset-x-0 z-20 px-7 sm:px-12 md:px-16 lg:px-24 flex items-center justify-between gap-4">
+      <div className="absolute bottom-8 sm:bottom-10 inset-x-0 z-20 px-6 sm:px-12 md:px-16 lg:px-24 flex items-center justify-between gap-4">
 
         {/* Counter + progress bar */}
         <div className="flex items-center gap-3 shrink-0">
-          <span className="text-white font-sans text-sm font-bold tabular-nums tracking-wider">
+          <span className="text-white font-sans text-xs sm:text-sm font-bold tabular-nums tracking-wider">
             {String(current + 1).padStart(2, '0')}
           </span>
-          <div className="w-20 sm:w-32 h-[2px] bg-white/10 rounded-full overflow-hidden">
+          <div className="w-16 sm:w-32 h-[2px] bg-white/10 rounded-full overflow-hidden">
             <motion.div
               key={`progress-${current}`}
               className="h-full bg-[#E10600] rounded-full origin-left"
@@ -280,13 +281,13 @@ export default function HeroSlider() {
               transition={{ duration: SLIDE_DURATION, ease: 'linear' }}
             />
           </div>
-          <span className="text-[#A5A5A5] font-sans text-sm tabular-nums tracking-wider">
+          <span className="text-[#A5A5A5] font-sans text-xs sm:text-sm tabular-nums tracking-wider">
             {String(slides.length).padStart(2, '0')}
           </span>
         </div>
 
-        {/* Dots */}
-        <div className="flex items-center gap-2">
+        {/* Dots - Hidden on mobile viewports for clean spacing */}
+        <div className="hidden sm:flex items-center gap-2">
           {slides.map((_, i) => (
             <button
               key={i}
@@ -312,7 +313,7 @@ export default function HeroSlider() {
             onClick={prev}
             disabled={transitioning}
             aria-label="Previous slide"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[rgba(255,255,255,0.15)] flex items-center justify-center text-white hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.12)] hover:shadow-[0_0_14px_rgba(225,6,0,0.25)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-[rgba(255,255,255,0.15)] flex items-center justify-center text-white hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.12)] hover:shadow-[0_0_14px_rgba(225,6,0,0.25)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -320,7 +321,7 @@ export default function HeroSlider() {
             onClick={next}
             disabled={transitioning}
             aria-label="Next slide"
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-[rgba(255,255,255,0.15)] flex items-center justify-center text-white hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.12)] hover:shadow-[0_0_14px_rgba(225,6,0,0.25)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-[rgba(255,255,255,0.15)] flex items-center justify-center text-white hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.12)] hover:shadow-[0_0_14px_rgba(225,6,0,0.25)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
