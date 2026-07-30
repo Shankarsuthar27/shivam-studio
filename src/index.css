@@ -131,8 +131,14 @@
   display: inline-block;
   line-height: 1.1;
   color: #181D24;
-  font-size: 150px;
+  font-size: 48px;
   white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .anim-loop-left {
+    font-size: 150px;
+  }
 }
 
 .anim-loop-right {
@@ -140,10 +146,18 @@
   display: inline-block;
   line-height: 1.1;
   color: transparent;
-  font-size: 150px;
-  -webkit-text-stroke-width: 3px;
-  stroke-width: 3px;
+  font-size: 48px;
+  -webkit-text-stroke-width: 1px;
+  stroke-width: 1px;
   -webkit-text-stroke-color: #C29F7B;
   stroke: #C29F7B;
   white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .anim-loop-right {
+    font-size: 150px;
+    -webkit-text-stroke-width: 3px;
+    stroke-width: 3px;
+  }
 }

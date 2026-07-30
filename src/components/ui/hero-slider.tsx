@@ -29,7 +29,7 @@ const slides = [
   },
   {
     id: 2,
-    image: '/3.jpg',
+    image: '/img7.jpg',
     label: 'LUXURY PORTRAITS',
     heading: ['Crafted Visuals.', 'Honest', 'Emotions.'],
     description:
@@ -157,16 +157,8 @@ export default function HeroSlider() {
         </motion.div>
       </AnimatePresence>
 
-      {/* ── Gradient overlay ──────────────────────────────────── */}
-      <div
-        className="absolute inset-0 z-10 pointer-events-none"
-        style={{
-          background:
-            'linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.62) 38%,rgba(0,0,0,.28) 65%,rgba(0,0,0,.10) 100%)',
-        }}
-      />
-      <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-black/50 to-transparent z-10 pointer-events-none" />
-      <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/55 to-transparent z-10 pointer-events-none" />
+      {/* Subtle bottom gradient to highlight control buttons & slider dots */}
+      <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-black/60 to-transparent z-10 pointer-events-none" />
 
       {/* ── Ambient glows – CSS-only, zero JS cost ────────────── */}
       {/*
@@ -183,7 +175,7 @@ export default function HeroSlider() {
       </div>
 
       {/* ── Hero content ──────────────────────────────────────── */}
-      <div className="relative z-20 h-full flex flex-col justify-center px-6 sm:px-12 md:px-16 lg:px-24 pt-20 text-center md:text-left items-center md:items-start">
+      <div className="relative z-20 h-full flex flex-col justify-center px-6 sm:px-12 md:px-16 lg:px-24 pt-20 text-center md:text-left items-center md:items-start drop-shadow-[0_4px_12px_rgba(0,0,0,0.65)]">
         <div className="max-w-[680px] w-full flex flex-col items-center md:items-start">
           <AnimatePresence mode="wait">
             <motion.div
@@ -243,18 +235,18 @@ export default function HeroSlider() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.54, ease: 'easeOut' }}
-                className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 w-full sm:w-auto items-stretch sm:items-center justify-center md:justify-start"
+                transition={{ duration: 0.5, delay: 0.54, ease: 'easeOut' }}
+                className="flex flex-col sm:flex-row gap-3.5 sm:gap-4 w-full sm:w-auto items-center justify-center md:justify-start"
               >
                 <Link
                   to="/booking"
-                  className="px-8 py-[14px] bg-white text-[#111111] font-sans text-[11px] tracking-[0.15em] uppercase font-bold rounded-full transition-all duration-300 hover:bg-[#E10600] hover:text-white hover:shadow-[0_0_28px_rgba(225,6,0,0.45)] hover:scale-[1.03] active:scale-[0.97] text-center"
+                  className="px-6 py-3 sm:px-8 sm:py-[14px] bg-white text-[#111111] font-sans text-[11px] tracking-[0.15em] uppercase font-bold rounded-full transition-all duration-300 hover:bg-[#E10600] hover:text-white hover:shadow-[0_0_28px_rgba(225,6,0,0.45)] hover:scale-[1.03] active:scale-[0.97] text-center w-48 sm:w-auto"
                 >
                   Book Your Session
                 </Link>
                 <Link
                   to="/portfolio"
-                  className="px-8 py-[14px] bg-transparent border border-[rgba(255,255,255,0.22)] text-white font-sans text-[11px] tracking-[0.15em] uppercase font-semibold rounded-full transition-all duration-300 hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.10)] hover:shadow-[0_0_18px_rgba(225,6,0,0.20)] active:scale-[0.97] text-center"
+                  className="px-6 py-3 sm:px-8 sm:py-[14px] bg-transparent border border-[rgba(255,255,255,0.22)] text-white font-sans text-[11px] tracking-[0.15em] uppercase font-semibold rounded-full transition-all duration-300 hover:border-[#E10600] hover:bg-[rgba(225,6,0,0.10)] hover:shadow-[0_0_18px_rgba(225,6,0,0.20)] active:scale-[0.97] text-center w-48 sm:w-auto"
                 >
                   Explore Portfolio
                 </Link>

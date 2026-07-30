@@ -268,18 +268,42 @@ export const Home = () => {
             </div>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-muted-foreground uppercase">Exhibition Tour</span>
-            <h2 className="text-4xl font-serif mt-3 text-foreground leading-none">The Production Room</h2>
-            <p className="text-sm text-muted-foreground mt-4 leading-relaxed font-serif font-light">
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-muted-foreground uppercase">Exhibition Tour</span>
+            </motion.div>
+            <div className="overflow-hidden mt-3 py-1">
+              <motion.h2
+                initial={{ y: '105%' }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.50,  ease: [0.16, 1, 0.3, 1] }}
+                className="text-4xl font-serif text-foreground leading-none"
+              >
+                The Production Room
+              </motion.h2>
+            </div>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.15, ease: 'easeOut' }}
+              className="text-sm text-muted-foreground mt-4 leading-relaxed font-serif font-light"
+            >
               We believe great photos are born out of chemistry and comfort. Witness our photographers, light directors, and stylists working in harmony inside our warm Manhattan studio.
-            </p>
-            <div className="flex flex-col gap-4 mt-8 font-serif">
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.25, ease: 'easeOut' }}
+              className="flex flex-col gap-4 mt-8 font-serif"
+            >
               <div className="flex items-start gap-3">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2"></span>
                 <p className="text-sm text-muted-foreground"><strong className="text-foreground font-normal">Comfort First:</strong> We set up relaxed pre-shoot guides to help ease camera jitters.</p>
@@ -288,8 +312,8 @@ export const Home = () => {
                 <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2"></span>
                 <p className="text-sm text-muted-foreground"><strong className="text-foreground font-normal">Custom Lighting:</strong> We design lighting moods specifically adjusted to each skin tone.</p>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -332,14 +356,54 @@ export const Home = () => {
       {/* CTA Section - Monochromatic */}
       <section className="py-28 relative overflow-hidden bg-background border-t border-border">
         <div className="max-w-3xl mx-auto text-center px-6 relative z-10">
-          <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-muted-foreground uppercase">Calendar Slots</span>
-          <h2 className="text-5xl font-serif text-foreground mt-4 tracking-tight leading-none">
-            Ready to Capture <br /><span className="italic text-muted-foreground">Your Memories?</span>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-muted-foreground uppercase">Calendar Slots</span>
+          </motion.div>
+          <h2 className="text-5xl font-serif text-foreground mt-4 tracking-tight leading-none flex flex-col items-center gap-1">
+            <div className="overflow-hidden py-1">
+              <motion.span
+                initial={{ y: '105%' }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.50, ease: [0.16, 1, 0.3, 1] }}
+                className="block"
+              >
+                Ready to Capture
+              </motion.span>
+            </div>
+            <div className="overflow-hidden py-1">
+              <motion.span
+                initial={{ y: '105%' }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.50, delay: 0.09, ease: [0.16, 1, 0.3, 1] }}
+                className="block italic text-muted-foreground"
+              >
+                Your Memories?
+              </motion.span>
+            </div>
           </h2>
-          <p className="text-sm text-muted-foreground mt-6 max-w-lg mx-auto leading-relaxed font-serif font-light">
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.22, ease: 'easeOut' }}
+            className="text-sm text-muted-foreground mt-6 max-w-lg mx-auto leading-relaxed font-serif font-light"
+          >
             Secure your desired shoot date today. Book a free consultation with our team or schedule your shoot directly online.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center mt-10">
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, delay: 0.32, ease: 'easeOut' }}
+            className="flex flex-wrap gap-4 justify-center mt-10"
+          >
             <Link
               to="/booking"
               className="px-6 py-3.5 bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground font-sans text-[10px] tracking-widest uppercase font-semibold rounded-full transition-colors duration-300"
@@ -352,7 +416,7 @@ export const Home = () => {
             >
               Contact Studio
             </Link>
-          </div>
+          </motion.div>
         </div>
       </section>
 

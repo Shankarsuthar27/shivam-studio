@@ -8,18 +8,19 @@ const leftImages = [
   '/img4.jpg',
   '/img5.jpg',
   '/img6.jpg',
-  '/img7.jpg',
-  '/img8.jpg',
-  '/img9.jpg',
-  '/img10.jpg',
+   '/img5.jpg',
+   '/img1.jpg',
+  '/img2.jpg',
+  '/img4.jpg',
+  '/img5.jpg',
+  
 ];
 
 const centerImages = [
-  '/img7.jpg',
-  '/img8.jpg',
-  '/img9.jpg',
-  
-  '/img11.jpg',
+ 
+  '/img6.jpg',
+   '/img7.jpg',
+  '/img2.jpg',
 ];
 
 const rightImages = [
@@ -28,10 +29,11 @@ const rightImages = [
   '/img3.jpg',
   '/img1.jpg',
   '/img5.jpg',
-  '/img7.jpg',
-  '/img8.jpg',
-  '/img9.jpg',
-  '/img10.jpg',
+  '/img4.jpg',
+   '/img10.jpg',
+  '/img11.jpg',
+  '/img3.jpg',
+  '/img1.jpg',
 ];
 
 export default function StickyScroll() {
@@ -60,7 +62,7 @@ export default function StickyScroll() {
 
       {/* ── Sticky Intro Banner ─────────────────────────────── */}
       <div className="wrapper">
-        <section className="text-white h-screen w-full bg-background grid place-content-center sticky top-0 z-0 overflow-hidden">
+        <section className="text-white h-[100dvh] w-full bg-background grid place-content-center sticky top-0 z-0 overflow-hidden">
           {/* Gold dot-grid pattern */}
           <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#E1060030_1px,transparent_1px),linear-gradient(to_bottom,#E1060030_1px,transparent_1px)] bg-[size:54px_54px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
 
@@ -94,14 +96,14 @@ export default function StickyScroll() {
                 <img
                   src={src}
                   alt={`Studio work ${i + 1}`}
-                  className="transition-all duration-300 w-full h-96 align-bottom object-cover rounded-md"
+                  className="transition-all duration-300 w-full h-36 sm:h-56 md:h-96 align-bottom object-cover rounded-md"
                 />
               </figure>
             ))}
           </div>
 
           {/* Center — sticky! */}
-          <div className="sticky top-0 h-screen w-full col-span-4 gap-2 grid grid-rows-3">
+          <div className="sticky top-16 md:top-0 h-[calc(100dvh-4rem)] md:h-screen w-full col-span-4 gap-2 grid grid-rows-3">
             {centerImages.map((src, i) => (
               <figure key={`c${i}`} className="w-full h-full">
                 <img
@@ -120,7 +122,7 @@ export default function StickyScroll() {
                 <img
                   src={src}
                   alt={`Studio editorial ${i + 1}`}
-                  className="transition-all duration-300 w-full h-96 align-bottom object-cover rounded-md"
+                  className="transition-all duration-300 w-full h-36 sm:h-56 md:h-96 align-bottom object-cover rounded-md"
                 />
               </figure>
             ))}
@@ -131,7 +133,7 @@ export default function StickyScroll() {
 
       {/* ── Footer strip ────────────────────────────────────── */}
       <div className="group bg-background relative z-10">
-        <h2 className="text-[16vw] translate-y-20 leading-[100%] uppercase font-serif font-semibold text-center bg-gradient-to-r from-[#E10600] to-[#7a0000] bg-clip-text text-transparent transition-all ease-linear select-none">
+        <h2 className="text-[16vw] translate-y-12 md:translate-y-20 leading-[100%] uppercase font-serif font-semibold text-center bg-gradient-to-r from-[#E10600] to-[#7a0000] bg-clip-text text-transparent transition-all ease-linear select-none">
           Shivam Studio
         </h2>
         <div className="bg-background border-t border-border h-40 relative z-10 grid place-content-center rounded-tl-full rounded-tr-full">
