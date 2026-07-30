@@ -8,12 +8,18 @@ const leftImages = [
   '/img4.jpg',
   '/img5.jpg',
   '/img6.jpg',
+  '/img7.jpg',
+  '/img8.jpg',
+  '/img9.jpg',
+  '/img10.jpg',
 ];
 
 const centerImages = [
   '/img7.jpg',
   '/img8.jpg',
   '/img9.jpg',
+  '/img10.jpg',
+  '/img11.jpg',
 ];
 
 const rightImages = [
@@ -22,6 +28,10 @@ const rightImages = [
   '/img3.jpg',
   '/img1.jpg',
   '/img5.jpg',
+  '/img7.jpg',
+  '/img8.jpg',
+  '/img9.jpg',
+  '/img10.jpg',
 ];
 
 export default function StickyScroll() {

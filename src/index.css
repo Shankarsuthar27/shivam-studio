@@ -106,3 +106,44 @@
     line-height: 1.0;
   }
 }
+
+/* Animation Keyframes */
+@keyframes loop-anim-left {
+  0% {
+    transform: translate3d(5%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes loop-anim-right {
+  0% {
+    transform: translate3d(-95%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.anim-loop-left {
+  animation: loop-anim-left 50s linear infinite;
+  display: inline-block;
+  line-height: 1.1;
+  color: #181D24;
+  font-size: 150px;
+  white-space: nowrap;
+}
+
+.anim-loop-right {
+  animation: loop-anim-right 50s linear infinite;
+  display: inline-block;
+  line-height: 1.1;
+  color: transparent;
+  font-size: 150px;
+  -webkit-text-stroke-width: 3px;
+  stroke-width: 3px;
+  -webkit-text-stroke-color: #C29F7B;
+  stroke: #C29F7B;
+  white-space: nowrap;
+}

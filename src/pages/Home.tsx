@@ -15,6 +15,7 @@ import {
   faqData
 } from "../data/mockData";
 import { useState } from "react";
+import Marquee from "@/components/ui/Marquee";
 
 export const Home = () => {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
@@ -162,7 +163,7 @@ export const Home = () => {
           </div>
         </div>
       </section>
-
+<Marquee/>
       {/* Draggable Ticker */}
       <DraggableTicker />
 

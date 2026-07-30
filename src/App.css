@@ -56,3 +56,31 @@
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+/* ── Marquee Loop Animations ── */
+@keyframes loop-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes loop-right {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.anim-loop-left {
+  animation: loop-left 25s linear infinite;
+}
+
+.anim-loop-right {
+  animation: loop-right 25s linear infinite;
+}
+

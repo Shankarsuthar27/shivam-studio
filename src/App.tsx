@@ -44,6 +44,8 @@ function App() {
           </Routes>
         </main>
 
+  
+
         {/* Global Footer */}
         <Footer />
       </div>
