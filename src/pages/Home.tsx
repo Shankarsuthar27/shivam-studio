@@ -48,7 +48,18 @@ export const Home = () => {
       <section className="py-24 px-6 md:px-8 max-w-7xl mx-auto border-t border-border">
         <div className="mb-16">
           <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-muted-foreground uppercase">Categories</span>
-          <h2 className="text-4xl md:text-5xl font-serif mt-3 text-foreground">Featured Fields</h2>
+
+   <motion.span
+                initial={{ y: '105%' }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.90, ease: [0.16, 1, 0.3, 1] }}
+                className="block"
+              >
+                 <h2 className="text-5xl md:text-6xl font-serif mt-0.5 md:mt-3 text-foreground">Featured Fields</h2>
+              </motion.span>
+
+         
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map((cat, index) => (
@@ -364,7 +375,7 @@ export const Home = () => {
           >
             <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-muted-foreground uppercase">Calendar Slots</span>
           </motion.div>
-          <h2 className="text-5xl font-serif text-foreground mt-4 tracking-tight leading-none flex flex-col items-center gap-1">
+          <div className="text-5xl font-serif text-foreground mt-4 tracking-tight leading-none flex flex-col items-center gap-1">
             <div className="overflow-hidden py-1">
               <motion.span
                 initial={{ y: '105%' }}
@@ -387,7 +398,7 @@ export const Home = () => {
                 Your Memories?
               </motion.span>
             </div>
-          </h2>
+          </div>
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}

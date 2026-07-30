@@ -80,6 +80,40 @@ export default function HeroSlider() {
   const next = () => changeTo((current + 1) % slides.length);
   const goTo = (idx: number) => changeTo(idx);
 
+  /* Touch Swipe detection for mobile */
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const touchEndX = useRef<number | null>(null);
+  const touchEndY = useRef<number | null>(null);
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchEndX.current = null;
+    touchEndY.current = null;
+    touchStartX.current = e.targetTouches[0].clientX;
+    touchStartY.current = e.targetTouches[0].clientY;
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+    touchEndY.current = e.targetTouches[0].clientY;
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStartX.current || !touchEndX.current || !touchStartY.current || !touchEndY.current) return;
+    const diffX = touchStartX.current - touchEndX.current;
+    const diffY = touchStartY.current - touchEndY.current;
+
+    // Check if the gesture was primarily horizontal
+    if (Math.abs(diffX) > Math.abs(diffY)) {
+      const minSwipeDistance = 50; // pixels
+      if (diffX > minSwipeDistance) {
+        next();
+      } else if (diffX < -minSwipeDistance) {
+        prev();
+      }
+    }
+  };
+
   /* Auto-advance */
   const resetTimer = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -107,7 +141,10 @@ export default function HeroSlider() {
     <section
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="relative w-full h-screen min-h-[600px] overflow-hidden bg-[#111111] select-none"
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      className="relative w-full h-screen min-h-[600px] overflow-hidden bg-[#111111] select-none touch-pan-y"
       aria-label="Hero slider"
     >
 
