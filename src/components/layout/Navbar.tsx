@@ -152,7 +152,7 @@ export const Navbar = () => {
             flex items-center justify-between select-none transition-all duration-500
             ${scrolled
               ? "px-8 py-4 bg-[rgba(0,0,0,0.72)] backdrop-blur-[20px] border-b border-[rgba(255,255,255,0.06)] shadow-[0_8px_40px_rgba(0,0,0,0.55)]"
-              : "px-6 py-3 max-w-5xl mx-auto bg-[rgba(0,0,0,0.35)] backdrop-blur-[16px] border border-[rgba(255,255,255,0.08)] rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.40)]"
+              : "px-6 py-3 max-w-6xl mx-auto bg-[rgba(0,0,0,0.35)] backdrop-blur-[16px] border border-[rgba(255,255,255,0.08)] rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.40)]"
             }
           `}
         >
@@ -200,7 +200,7 @@ export const Navbar = () => {
           {/* Desktop Right Actions */}
           <div className="hidden md:flex items-center gap-5 shrink-0">
             {/* Search */}
-            <div className="hidden md:flex items-center bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] hover:border-white/15 rounded-full px-3.5 py-1.5 w-36 focus-within:w-52 gap-2 group transition-all duration-350 ease-out focus-within:border-[#E10600]/40 focus-within:bg-[rgba(225,6,0,0.03)] shadow-sm">
+            <div className="hidden md:flex items-center bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)] hover:border-white/15 rounded-full px-3.5 py-1.5 w-36 focus-within:w-52 gap-2 group transition-all duration-350 ease-out focus-within:border-[#E10600]/40 focus-within:bg-[rgba(225,6,0,0.03)] shadow-sm shrink-0">
               <Search className="w-3.5 h-3.5 text-[#A5A5A5] group-hover:text-white group-focus-within:text-[#E10600] transition-colors shrink-0" />
               <input
                 type="text"
@@ -211,7 +211,7 @@ export const Navbar = () => {
 
             <Link
               to="/contact"
-              className="text-[#A5A5A5] hover:text-[#E10600] p-1.5 ml-2 transition-colors duration-300"
+              className="text-[#A5A5A5] hover:text-[#E10600] p-1.5 transition-colors duration-300 shrink-0"
               aria-label="Contact"
             >
               <User className="w-4 h-4 stroke-[1.5]" />
