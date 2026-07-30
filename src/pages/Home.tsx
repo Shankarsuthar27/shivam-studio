@@ -47,11 +47,20 @@ export const Home = () => {
       {/* Categories Grid - Restyled to flat white surfaces with border */}
       <section className="py-24 px-6 md:px-8 max-w-7xl mx-auto border-t border-border">
         <div className="mb-16">
-          <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-muted-foreground uppercase">Categories</span>
+           <motion.span
+               initial={{ x: '100%' }}
+                whileInView={{ x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.90, ease: [0.16, 1, 0.3, 1] }}
+                className="block"
+              >
+                 <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-muted-foreground uppercase">Categories</span>
+              </motion.span>
+          
 
    <motion.span
-                initial={{ y: '105%' }}
-                whileInView={{ y: 0 }}
+               initial={{ x: '100%' }}
+                whileInView={{ x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.90, ease: [0.16, 1, 0.3, 1] }}
                 className="block"
@@ -377,7 +386,7 @@ export const Home = () => {
           </motion.div>
           <div className="text-5xl font-serif text-foreground mt-4 tracking-tight leading-none flex flex-col items-center gap-1">
             <div className="overflow-hidden py-1">
-              <motion.span
+              {/* <motion.span
                 initial={{ y: '105%' }}
                 whileInView={{ y: 0 }}
                 viewport={{ once: true }}
@@ -385,12 +394,23 @@ export const Home = () => {
                 className="block"
               >
                 Ready to Capture
+              </motion.span> */}
+
+ <motion.span
+                initial={{ x: '100%' }}
+                whileInView={{ x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.90, ease: [0.16, 1, 0.3, 1] }}
+                className="block"
+              >
+                 <h2 className="text-5xl md:text-6xl font-serif mt-0.5 md:mt-3 text-foreground">Ready to Capture</h2>
               </motion.span>
+
             </div>
             <div className="overflow-hidden py-1">
               <motion.span
-                initial={{ y: '105%' }}
-                whileInView={{ y: 0 }}
+                initial={{ x: '100%' }}
+                whileInView={{ x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.90, delay: 0.09, ease: [0.16, 1, 0.3, 1] }}
                 className="block italic text-muted-foreground"

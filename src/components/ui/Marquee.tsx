@@ -2,7 +2,7 @@ import React from 'react';
 
 export const Marquee: React.FC = () => {
   return (
-    <div className="py-6 md:py-24 overflow-hidden bg-white text-black select-none pointer-events-none">
+    <div className="pt-0 pb-6 md:pt-0 md:pb-20 overflow-hidden bg-white text-black select-none pointer-events-none">
       {/* First row - scrolling left */}
       <div className="whitespace-nowrap flex overflow-hidden">
         <div className="anim-loop-left font-medium uppercase tracking-widest text-[48px] md:text-[150px] inline-block">
