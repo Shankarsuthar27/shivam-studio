@@ -370,7 +370,7 @@ export const Home = () => {
                 initial={{ y: '105%' }}
                 whileInView={{ y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 1.50, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.90, ease: [0.16, 1, 0.3, 1] }}
                 className="block"
               >
                 Ready to Capture
@@ -381,7 +381,7 @@ export const Home = () => {
                 initial={{ y: '105%' }}
                 whileInView={{ y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 1.50, delay: 0.09, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.90, delay: 0.09, ease: [0.16, 1, 0.3, 1] }}
                 className="block italic text-muted-foreground"
               >
                 Your Memories?
