@@ -21,6 +21,7 @@ const centerImages = [
   '/img6.jpg',
    '/img7.jpg',
   '/img2.jpg',
+  
 ];
 
 const rightImages = [
@@ -40,6 +41,10 @@ export default function StickyScroll() {
   // Attach Lenis smooth scroll scoped to this section only,
   // NOT as root (root uses transform which breaks position:sticky)
   useEffect(() => {
+    // Only initialize Lenis on desktop/non-touch screens to avoid jitter and lag on mobile devices
+    const isMobile = window.innerWidth < 768 || ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+    if (isMobile) return;
+
     const lenis = new Lenis({
       duration: 1.2,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -96,20 +101,20 @@ export default function StickyScroll() {
                 <img
                   src={src}
                   alt={`Studio work ${i + 1}`}
-                  className="transition-all duration-300 w-full h-36 sm:h-56 md:h-96 align-bottom object-cover rounded-md"
+                  className="transition-opacity duration-300 w-full h-36 sm:h-56 md:h-96 align-bottom object-cover rounded-md"
                 />
               </figure>
             ))}
           </div>
 
           {/* Center — sticky! */}
-          <div className="sticky top-16 md:top-0 h-[calc(100dvh-4rem)] md:h-screen w-full col-span-4 gap-2 grid grid-rows-3">
+          <div className="sticky top-16 md:top-0 h-[calc(100dvh-4rem)] md:h-screen w-full col-span-4 gap-2 grid grid-rows-3 will-change-transform [transform:translate3d(0,0,0)]">
             {centerImages.map((src, i) => (
               <figure key={`c${i}`} className="w-full h-full">
                 <img
                   src={src}
                   alt={`Studio featured ${i + 1}`}
-                  className="transition-all duration-300 h-full w-full align-bottom object-cover rounded-md"
+                  className="transition-opacity duration-300 h-full w-full align-bottom object-cover rounded-md"
                 />
               </figure>
             ))}
@@ -122,7 +127,7 @@ export default function StickyScroll() {
                 <img
                   src={src}
                   alt={`Studio editorial ${i + 1}`}
-                  className="transition-all duration-300 w-full h-36 sm:h-56 md:h-96 align-bottom object-cover rounded-md"
+                  className="transition-opacity duration-300 w-full h-36 sm:h-56 md:h-96 align-bottom object-cover rounded-md"
                 />
               </figure>
             ))}
