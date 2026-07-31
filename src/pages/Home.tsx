@@ -48,8 +48,8 @@ export const Home = () => {
       <section className="py-24 px-6 md:px-8 max-w-7xl mx-auto border-t border-border">
         <div className="mb-16">
            <motion.span
-               initial={{ x: '100%' }}
-                whileInView={{ x: 0 }}
+               initial={{ y: '100%' }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.90, ease: [0.16, 1, 0.3, 1] }}
                 className="block"
@@ -59,8 +59,8 @@ export const Home = () => {
           
 
    <motion.span
-               initial={{ x: '100%' }}
-                whileInView={{ x: 0 }}
+               initial={{ y: '100%' }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.90, ease: [0.16, 1, 0.3, 1] }}
                 className="block"
@@ -289,24 +289,33 @@ export const Home = () => {
           </motion.div>
 
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-muted-foreground uppercase">Exhibition Tour</span>
-            </motion.div>
+         
             <div className="overflow-hidden mt-3 py-1">
               <motion.h2
-                initial={{ y: '105%' }}
-                whileInView={{ y: 0 }}
+                 initial={{ x: '100%' }}
+                whileInView={{ x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.50,  ease: [0.16, 1, 0.3, 1] }}
                 className="text-4xl font-serif text-foreground leading-none"
               >
-                The Production Room
+                
               </motion.h2>
+
+
+<motion.span
+                initial={{ x: '100%' }}
+                whileInView={{ x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.90, ease: [0.16, 1, 0.3, 1] }}
+                className="block"
+              >
+                <h4 className="text-4xl md:text-4xl font-serif mt-0.5 md:mt-3 text-foreground">Exhibition Tour</h4>
+
+                 <h2 className="text-5xl md:text-6xl font-serif mt-0.5 md:mt-3 text-foreground">The Production Room</h2>
+                 <p></p>
+              </motion.span>
+
+
             </div>
             <motion.p
               initial={{ opacity: 0, y: 12 }}
