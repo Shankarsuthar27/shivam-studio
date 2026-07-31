@@ -188,10 +188,43 @@ export const Home = () => {
       <DraggableTicker />
 
       {/* Testimonials - Restyled, monochrome */}
+
+
+
       <section className="py-24 max-w-7xl mx-auto px-6 md:px-8 border-t border-border">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-[10px] tracking-[0.2em] font-sans font-semibold text-muted-foreground uppercase">Reviews</span>
-          <h2 className="text-4xl md:text-5xl font-serif mt-3 text-foreground">What Clients Say</h2>
+                <div className="text-5xl font-serif text-foreground mt-4 tracking-tight leading-none flex flex-col items-center gap-1">
+            <div className="overflow-hidden py-1">
+          
+            <motion.span
+                initial={{ x: '100%' }}
+                whileInView={{ x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.90, ease: [0.16, 1, 0.3, 1] }}
+                className="block"
+              >
+                 <h2 className="text-5xl md:text-6xl font-serif mt-0.5 md:mt-3 text-foreground">What Clients Say</h2>
+              </motion.span>
+
+            </div>
+            <div className="overflow-hidden py-1">
+              <motion.span
+                initial={{ x: '100%' }}
+                whileInView={{ x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.90, delay: 0.09, ease: [0.16, 1, 0.3, 1] }}
+                className="block italic text-muted-foreground"
+              >
+                
+Reviews
+              </motion.span>
+            </div>
+          </div>
+
+
+
+          
+         
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonialsData.map((item, index) => (
@@ -395,17 +428,8 @@ export const Home = () => {
           </motion.div>
           <div className="text-5xl font-serif text-foreground mt-4 tracking-tight leading-none flex flex-col items-center gap-1">
             <div className="overflow-hidden py-1">
-              {/* <motion.span
-                initial={{ y: '105%' }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.90, ease: [0.16, 1, 0.3, 1] }}
-                className="block"
-              >
-                Ready to Capture
-              </motion.span> */}
-
- <motion.span
+          
+            <motion.span
                 initial={{ x: '100%' }}
                 whileInView={{ x: 0 }}
                 viewport={{ once: true }}
